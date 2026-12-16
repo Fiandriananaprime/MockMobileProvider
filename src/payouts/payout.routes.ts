@@ -109,7 +109,7 @@ export const payoutRoutes: FastifyPluginAsync = async (app) => {
     };
     // Do not hold the API response open for callback delivery. The payment service
     // may already have committed its PROCESSING payout when this notification arrives.
-    setTimeout(() => void deliverPayoutCallback(callbackUrl, payload, loadRuntimeConfig().providerApiKey), 500).unref();
+    setTimeout(() => void deliverPayoutCallback(callbackUrl, payload, loadRuntimeConfig().providerApiKey), 500);
     return reply.code(result.replayed ? 200 : 201).send(payout);
   });
 
