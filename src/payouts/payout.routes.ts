@@ -4,6 +4,7 @@ import { loadRuntimeConfig } from "../config.js";
 import { getPayoutById, getPayoutByIdempotencyKey, executeWalletPayout } from "../db.js";
 import { isCallbackUrlAllowed } from "../shared/callback-url.js";
 import { ApiError } from "../shared/errors.js";
+import { isValidMsisdn } from "./msisdn.js";
 
 const requireProviderKey = (header: string | string[] | undefined): void => {
   const expected = Buffer.from(loadRuntimeConfig().providerApiKey);
@@ -65,8 +66,7 @@ export const payoutRoutes: FastifyPluginAsync = async (app) => {
     if (provider !== "MVOLA" && provider !== "ORANGE_MONEY") {
       throw new ApiError(400, "INVALID_PROVIDER", "provider must be MVOLA or ORANGE_MONEY");
     }
-    if (typeof senderMsisdn !== "string" || !/^\\d{10}$/.test(senderMsisdn) ||
-        typeof recipientMsisdn !== "string" || !/^\\d{10}$/.test(recipientMsisdn)) {
+    if (!isValidMsisdn(senderMsisdn) || !isValidMsisdn(recipientMsisdn)) {
       throw new ApiError(400, "INVALID_MSISDN", "senderMsisdn and recipientMsisdn must contain 10 digits");
     }
     if (senderMsisdn === recipientMsisdn) {
