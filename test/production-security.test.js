@@ -249,6 +249,7 @@ test("production configuration validates database, secret, prefixes, and both fr
     NODE_ENV: "production",
     DATABASE_URL: "postgres://localhost/mock_mobile_provider",
     USER_AUTH_SECRET: "test-user-auth-secret-with-at-least-32-bytes",
+    MOCK_PROVIDER_API_KEY: "test-mock-provider-key-with-at-least-32-chars",
     USER_FRONTEND_ORIGINS: "https://mock-user.example.com",
     ADMIN_FRONTEND_ORIGINS: "https://mock-admin.example.com",
   };
