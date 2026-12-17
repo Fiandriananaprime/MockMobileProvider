@@ -245,7 +245,7 @@ test("deployment migration runner records applied migrations and is safe to reru
   ]);
   assert.deepEqual(results, [[], []]);
   const recorded = await database.query("SELECT name FROM schema_migrations ORDER BY name");
-  assert.deepEqual(recorded.rows.map((row) => row.name), ["001_mock_user_accounts.sql", "002_account_name.sql"]);
+  assert.deepEqual(recorded.rows.map((row) => row.name), ["001_mock_user_accounts.sql", "002_account_name.sql", "003_mock_payouts.sql"]);
 });
 
 test("login issues a user-only token and account identity comes from that token", async () => {
