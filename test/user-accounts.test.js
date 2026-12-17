@@ -447,6 +447,7 @@ test("internal payouts atomically debit and credit wallets and replay idempotent
     recipientMsisdn: recipient.msisdn,
     amount: 1750,
     reference: "seller-payout-test-001",
+    callbackUrl: "http://127.0.0.1:1/callback",
   };
   const headers = {
     "x-api-key": process.env.MOCK_PROVIDER_API_KEY,
@@ -480,7 +481,7 @@ test("internal payouts reject idempotency-key reuse for a different request", as
     "idempotency-key": "seller-payout-conflict-001",
     "content-type": "application/json",
   };
-  const payload = { provider: "ORANGE_MONEY", senderMsisdn: sender.msisdn, recipientMsisdn: recipient.msisdn, amount: 100, reference: "payout-conflict-1" };
+  const payload = { provider: "ORANGE_MONEY", senderMsisdn: sender.msisdn, recipientMsisdn: recipient.msisdn, amount: 100, reference: "payout-conflict-1", callbackUrl: "http://127.0.0.1:1/callback" };
   const first = await app.inject({ method: "POST", url: "/internal/payouts", headers, payload });
   assert.equal(first.statusCode, 201);
   const conflict = await app.inject({
